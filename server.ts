@@ -70,6 +70,11 @@ Yashwanth Tadikonda is a Business Intelligence, Automation, and Data Analytics p
   - Trained custom Convolutional Neural Networks (CNN) on medical MRI scans.
   - Classifies brain diseases and estimates user physical age directly from MRI slices.
   - Achieved over 90% diagnostic accuracy.
+- AI-Driven Narratives & Conversational Dashboard Chatbots:
+  - At CBRE, implemented AI-driven narrative summaries and conversational chatbot insights embedded within BI dashboards to enhance business interpretation.
+  - Enables users to chat directly with the dashboards, asking questions and receiving contextual answers and generated insights drawn from the underlying data.
+  - Translates complex operational KPIs into plain, natural-language explanations to speed up decision-making.
+  - Also designed the predictive-demand AI agent behind SustainAI Copilot (Microsoft Build-for-the-Planet Hackathon entry).
 
 5. IEEE RESEARCH PUBLICATIONS:
 - Published a peer-reviewed research paper titled "The role of digital transformation for business sustainability".
@@ -156,6 +161,14 @@ function getOfflineBiographyResponse(query: string): string {
            "• **Data Analyst & Visualization Intern at Telasar Solutions**:\n" +
            "  - Managed real-estate pipeline optimization dashboards.\n" +
            "  - Slashed query response times and dashboard rendering speeds by **75%** through SQL optimizations, indexing, and partitioning schema updates.";
+  }
+
+  // 4.75 AI-driven narratives & conversational dashboard chatbots
+  if (q.includes("chatbot") || q.includes("conversational") || q.includes("ai chat") || q.includes("ask the data") || q.includes("narrative") || q.includes("natural language") || q.includes("dashboard chat") || q.includes("chat with dashboard")) {
+    return "At CBRE, I implemented **AI-driven narrative summaries and conversational chatbot insights embedded within BI dashboards**:\n\n" +
+           "• **Conversational Dashboard Chatbots**: users can type natural-language questions directly about the data and receive contextual answers and generated insights, without needing to read raw charts.\n" +
+           "• **AI-Driven Narrative Summaries**: complex operational KPIs are translated into plain, easy-to-understand text explanations to speed up business interpretation and decision-making.\n" +
+           "This work complements my predictive-demand AI agent concept behind **SustainAI Copilot** (Microsoft Build-for-the-Planet Hackathon).";
   }
 
   // 5. Robotics projects / General Projects & Completed Hardware

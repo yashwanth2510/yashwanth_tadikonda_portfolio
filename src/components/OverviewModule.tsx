@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import ThreeDCard from "./ThreeDCard";
 import { TECHNICAL_SKILLS, KEY_ACHIEVEMENTS } from "../data";
-import { Award, Database, Cpu, Layout, FileCode, RefreshCw } from "lucide-react";
+import { Award, Database, Cpu, Layout, FileCode, RefreshCw, Layers } from "lucide-react";
 import { useState, useEffect } from "react";
 
 function TypingEffect({ words, speed = 80, delay = 2500 }: { words: string[]; speed?: number; delay?: number }) {
@@ -121,20 +121,17 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
                 platforms to robotics, IoT hardware, and deep-learning biomedical models. I hold a B.Tech in Computer Science
                 (Robotics specialization) from VIT Vellore, won Second Prize in Microsoft's Build for the Planet Hackathon,
                 and was selected as one of only 50 Vahani Scholars nationwide.
-                <span className="mt-3 block text-xs font-mono text-blue-600 dark:text-blue-400">
-                  <span className="inline-flex items-center gap-1.5">● My AI Digital Twin is powered by the Google Gemini API — click "Talk with my AI Digital Twin" to chat with it.</span>
-                </span>
               </motion.p>
 
               {/* High visibility CTA buttons section */}
               <div id="overview-cta-actions" className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
                 <button
-                  id="primary-cta-twin"
-                  onClick={() => setActiveTab?.("digitalTwin")}
+                  id="primary-cta-projects"
+                  onClick={() => setActiveTab?.("projects")}
                   className="px-6 py-3.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold text-sm font-mono border-2 border-zinc-900 dark:border-zinc-700 hover:translate-x-[-2px] hover:translate-y-[-2px] transition-all shadow-[4px_4px_0px_#18181B] dark:shadow-[4px_4px_0px_#ffffff] hover:shadow-[6px_6px_0px_#18181B] dark:hover:shadow-[6px_6px_0px_#ffffff] focus-visible:outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 dark:focus-visible:ring-blue-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900 flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Cpu className="w-4 h-4 animate-pulse" />
-                  <span>Talk with my AI Digital Twin</span>
+                  <Layers className="w-4 h-4" />
+                  <span>Explore My Projects</span>
                 </button>
                 <button
                   id="secondary-cta-milestones"

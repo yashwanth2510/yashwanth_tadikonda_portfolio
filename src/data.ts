@@ -173,6 +173,17 @@ export const PROJECTS: Project[] = [
       "Engineered a themed, polished UI deliverable on Android Studio with Gemini-powered app scaffolding."
     ],
     tech: ["Kotlin", "Android Studio", "Game Logic", "Theming", "Mobile UI"]
+  },
+  {
+    title: "AI-Driven Narratives & Conversational Dashboard Chatbots",
+    duration: "",
+    highlights: [
+      "Implemented AI-driven narrative summaries and conversational chatbot insights embedded within BI dashboards to enhance business interpretation (CBRE – Microsoft Account).",
+      "Enables users to chat directly with the dashboards by asking questions and receiving contextual answers and generated insights drawn from the underlying data.",
+      "Reduces the effort needed to interpret complex operational KPIs by translating them into plain, natural-language explanations.",
+      "Complements the predictive-demand AI agent concept behind SustainAI Copilot (Microsoft Build-for-the-Planet Hackathon runner-up entry)."
+    ],
+    tech: ["AI-Driven Narratives", "Conversational Chatbots", "Dashboard Insights", "Natural Language", "BI"]
   }
 ];
 
