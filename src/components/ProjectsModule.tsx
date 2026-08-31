@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { PROJECTS } from "../data";
 import { Project } from "../types";
-import { Leaf, Utensils, ShieldAlert, Radar, Brain, Keyboard, GraduationCap, Palette, Gamepad2, MessageSquareText, RotateCw, ShieldCheck, ExternalLink, Github, FolderArchive } from "lucide-react";
+import { Leaf, Utensils, ShieldAlert, Radar, Brain, Keyboard, GraduationCap, Palette, Gamepad2, MessageSquareText, RotateCw, ShieldCheck, ExternalLink, Github, Globe, FolderArchive } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
@@ -130,8 +130,8 @@ function ProjectCard({ project, index }: ProjectCardProps) {
                   onClick={(e) => e.stopPropagation()}
                   className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-none bg-zinc-100 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 text-[10px] font-mono text-zinc-800 dark:text-zinc-100 uppercase tracking-widest font-black shadow-[2px_2px_0px_var(--brand-border-dark)] hover:border-blue-600 dark:hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
                 >
-                  <Github className="w-3 h-3" />
-                  <span>View on GitHub</span>
+                  {project.url.includes("github.com") ? <Github className="w-3 h-3" /> : <Globe className="w-3 h-3" />}
+                  <span>{project.url.includes("github.com") ? "View on GitHub" : "Open Web App"}</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
               ) : (

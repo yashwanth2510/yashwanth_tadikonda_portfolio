@@ -106,7 +106,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "KeyMaster – Typing Speed Test & Practice Studio",
-    url: "https://github.com/yashwanth2510/keymaster-typing-speed",
+    url: "https://yashwanth2510.github.io/keymaster-typing-speed/",
     duration: "",
     highlights: [
       "Built a full typing-speed studio with Time, Words, Quotes, Code and AI Topic test modes with live WPM/accuracy tracking.",
@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Responsible AI Academy",
-    url: "https://github.com/yashwanth2510/responsible-ai-academy",
+    url: "https://yashwanth2510.github.io/responsible-ai-academy/",
     duration: "",
     highlights: [
       "Designed a gamified, constellation-style learning journey covering 8 Responsible AI modules from foundations to governance.",
@@ -130,7 +130,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Sand & Signal – Interactive Webcam Art",
-    url: "https://github.com/yashwanth2510/sand-and-signal",
+    url: "https://yashwanth2510.github.io/sand-and-signal/",
     duration: "",
     highlights: [
       "Built two camera-driven browser art installations: a Sand Mandala (AI hand tracking) and an Abyssal ASCII Ghost.",
