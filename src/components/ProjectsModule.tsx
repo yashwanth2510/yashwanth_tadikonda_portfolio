@@ -14,30 +14,12 @@ function ProjectCard({ project, index }: ProjectCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
-  // Simple tilt effect on the card container
-  const [rotate, setRotate] = useState({ x: 0, y: 0 });
-
   // Creative randomized float offset timing parameters so individual plates float asynchronously and organically
   const [floatDuration] = useState(() => 4 + Math.random() * 2);
   const [floatDelay] = useState(() => Math.random() * -4);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (isFlipped) return; // Disable tilt when flipped
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    
-    // Tilt calculations
-    const rX = ((y - centerY) / centerY) * -6;
-    const rY = ((x - centerX) / centerX) * 6;
-    setRotate({ x: rX, y: rY });
-  };
-
   const handleMouseLeave = () => {
     setIsHovered(false);
-    setRotate({ x: 0, y: 0 });
   };
 
   const getCardIcon = (index: number) => {
@@ -66,7 +48,6 @@ function ProjectCard({ project, index }: ProjectCardProps) {
         }
       }}
       onClick={() => setIsFlipped(!isFlipped)}
-      onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={handleMouseLeave}
       animate={{
@@ -80,11 +61,11 @@ function ProjectCard({ project, index }: ProjectCardProps) {
       }}
     >
       <div
-        className="relative w-full h-full duration-500 transition-all preserve-3d"
+        className="relative w-full h-full duration-500 transition-all"
         style={{
           transform: isFlipped
             ? "rotateY(180deg)"
-            : `rotateX(${rotate.x}deg) rotateY(${rotate.y}deg) ${isHovered ? "scale(1.02)" : "scale(1)"}`,
+            : `scale(${isHovered ? "1.015" : "1"})`,
           transformStyle: "preserve-3d"
         }}
       >
@@ -227,7 +208,7 @@ export default function ProjectsModule() {
             Physical 3D Project cartridges
           </h3>
           <p className="text-xs text-zinc-705 dark:text-zinc-250 max-w-2xl leading-relaxed font-light">
-            Hover over the modules to tilt them in 3D perspective and click to flip the cartridge 180° to project the backplate containing the complete hardware/software engineering logs.
+            Hover over a cartridge to highlight it, and click to flip it 180° and reveal the backplate containing the complete hardware/software engineering logs.
           </p>
         </div>
       </div>
