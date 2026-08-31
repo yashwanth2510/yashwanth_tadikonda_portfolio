@@ -261,13 +261,13 @@ export default function DigitalTwinModule() {
     }
 
     // 1. Contact mapping priority check
-    if (q.includes("contact") || q.includes("touch") || q.includes("email") || q.includes("mail") || q.includes("reach") || q.includes("hire") || q.includes("linkedin") || q.includes("phone") || q.includes("social") || q.includes("resume") || q.includes("cv") || q.includes("address") || q.includes("location") || q.includes("locate") || q.includes("where")) {
+    if (q.includes("contact") || q.includes("touch") || q.includes("email") || q.includes("mail") || q.includes("reach") || q.includes("hire") || q.includes("linkedin") || hasWord("phone") || q.includes("social") || q.includes("resume") || q.includes("cv") || q.includes("address") || q.includes("location") || q.includes("locate") || q.includes("where")) {
       setLastTopic(null);
       return "You can reach out to me directly! ✉️ Email me at **yashwanthtadikonda@gmail.com**, or connect with me on LinkedIn at https://linkedin.com/in/yashwanthtadikonda.\n\nIf you would like a copy of my physical resume, feel free to drop me an email or a message directly via the secure floating contact form on the bottom right! I am always responsive and enthusiastic to discuss Business Intelligence, data warehousing integrations, and automated digital solutions.";
     }
 
     // 2. BI, CBRE, Microsoft Account check / Experience & Careers / Internships
-    if (q.includes("bi") || q.includes("business intelligence") || q.includes("dashboard") || q.includes("analytics") || q.includes("adoption") || q.includes("cbre") || q.includes("microsoft") || q.includes("manager") || q.includes("reporting") || q.includes("hub") || q.includes("ifm") || q.includes("experience") || q.includes("work") || q.includes("job") || q.includes("career") || q.includes("history") || q.includes("employment") || q.includes("role") || q.includes("position") || q.includes("telasar") || q.includes("intern") || q.includes("solutions") || q.includes("real estate") || q.includes("realestate")) {
+    if (hasWord("bi") || q.includes("business intelligence") || q.includes("dashboard") || q.includes("analytics") || q.includes("adoption") || q.includes("cbre") || q.includes("microsoft") || q.includes("manager") || q.includes("reporting") || q.includes("hub") || q.includes("ifm") || q.includes("experience") || q.includes("work") || q.includes("job") || q.includes("career") || q.includes("history") || q.includes("employment") || q.includes("role") || q.includes("position") || q.includes("telasar") || q.includes("intern") || q.includes("solutions") || q.includes("real estate") || q.includes("realestate")) {
       setLastTopic("experience");
       return "My professional experience details standard-setting corporate BI delivery and data optimization:\n\n" +
              "• **Assistant Manager (Digital Technology & Business Intelligence) at CBRE [Microsoft Account]**:\n" +
@@ -298,7 +298,7 @@ export default function DigitalTwinModule() {
     }
 
     // 3. Robotics projects / General Projects & Completed Hardware
-    if (q.includes("project") || q.includes("projects") || q.includes("robot") || q.includes("arduino") || q.includes("raspb") || q.includes("patrol") || q.includes("safety") || q.includes("canteen") || q.includes("checkout") || q.includes("rider") || q.includes("gps") || q.includes("sensor") || q.includes("iot") || q.includes("hardware") || q.includes("device") || q.includes("completed") || q.includes("build") || q.includes("made") || q.includes("github") || q.includes("web") || q.includes("react") || q.includes("app")) {
+    if (q.includes("project") || q.includes("projects") || q.includes("robot") || q.includes("arduino") || q.includes("raspb") || q.includes("patrol") || q.includes("safety") || q.includes("canteen") || q.includes("checkout") || q.includes("rider") || q.includes("gps") || q.includes("sensor") || q.includes("iot") || q.includes("hardware") || q.includes("device") || q.includes("completed") || q.includes("build") || q.includes("made") || q.includes("github") || q.includes("web") || q.includes("react") || q.includes("app") || q.includes("responsible") || q.includes("academy")) {
       setLastTopic("projects");
       return "I have engineered several advanced hardware, software, and web projects, all of which appear on my portfolio site:\n\n" +
              "1. **SustainAI Copilot (Microsoft Hackathon Winner)**: Designed and pitched an intelligent predictive agent integrating active campus check-in occupancy analytics with historical cafeteria dining and overproduction telemetry to optimize cafeteria volume in real time and combat food waste.\n" +
@@ -315,7 +315,7 @@ export default function DigitalTwinModule() {
     }
 
     // 4. University, college, degree, B.Tech, scholastic check
-    if (q.includes("vit") || q.includes("vellore") || q.includes("education") || q.includes("college") || q.includes("university") || q.includes("degree") || q.includes("btech") || q.includes("b.tech") || q.includes("gpa") || q.includes("study") || q.includes("studies") || q.includes("school") || q.includes("student") || q.includes("academics") || q.includes("major")) {
+    if (hasWord("vit") || q.includes("vellore") || q.includes("education") || q.includes("college") || q.includes("university") || q.includes("degree") || q.includes("btech") || q.includes("b.tech") || q.includes("gpa") || q.includes("study") || q.includes("studies") || q.includes("school") || q.includes("student") || q.includes("academics") || q.includes("major")) {
       setLastTopic("skills");
       return "I completed my **B.Tech in Computer Science Engineering (with a Specialization in Robotics)** from **Vellore Institute of Technology (VIT)**, Vellore, India, achieving a meritorious GPA of **8.6 / 10.0**.\n\nMy curriculum heavily emphasized Robotic Automation, Relational Database Management Systems (RDBMS), SQL engineering, Python analytics, Deep Learning, and the Internet of Things (IoT).";
     }
