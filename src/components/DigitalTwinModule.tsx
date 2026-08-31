@@ -300,20 +300,18 @@ export default function DigitalTwinModule() {
     // 3. Robotics projects / General Projects & Completed Hardware
     if (q.includes("project") || q.includes("projects") || q.includes("robot") || q.includes("arduino") || q.includes("raspb") || q.includes("patrol") || q.includes("safety") || q.includes("canteen") || q.includes("checkout") || q.includes("rider") || q.includes("gps") || q.includes("sensor") || q.includes("iot") || q.includes("hardware") || q.includes("device") || q.includes("completed") || q.includes("build") || q.includes("made") || q.includes("github") || q.includes("web") || q.includes("react") || q.includes("app")) {
       setLastTopic("projects");
-      return "I have engineered several advanced hardware, software, and web projects:\n\n" +
+      return "I have engineered several advanced hardware, software, and web projects, all of which appear on my portfolio site:\n\n" +
              "1. **SustainAI Copilot (Microsoft Hackathon Winner)**: Designed and pitched an intelligent predictive agent integrating active campus check-in occupancy analytics with historical cafeteria dining and overproduction telemetry to optimize cafeteria volume in real time and combat food waste.\n" +
              "2. **AI-Driven Narratives & Conversational Dashboard Chatbots (CBRE)**: Implemented AI-driven narrative summaries and conversational chatbot insights embedded within BI dashboards, letting users ask natural-language questions about the data and get contextual answers.\n" +
              "3. **Raspberry Pi Night Patrolling Surveillance Vehicle**: An autonomous patrolling unit using OpenCV edge cameras for real-time video streaming and **90%+ diagnostic threat detection**, which successfully lowered onsite manual security requirements by **80%**.\n" +
-             "4. **Smart Rider Safety Device**: An IoT helmet/vehicle device leveraging high-sensitivity accelerometers (ADXL345) and GPS tracking (SIM808) to detect collisions and instantly transmit coordinates via emergency SMS alerts with **90%+ diagnostic safety accuracy**.\n" +
-             "5. **Smart Canteen Checkout System**: Designed a fully automated checkout and receipt generator in Python using SQLite relational schemas that optimized ordering workflows and cafeteria inventory speed by **40%**.\n" +
-             "6. **MRI Brain Pathology Classifier**: A capsule project utilizing deep learning layers (TensorFlow custom CNN) to classify brain anomalies and biology age with **90%+ diagnostic accuracy**.\n\n" +
-             "I have also shipped several open-source projects you can browse on my GitHub:\n" +
+             "4. **Smart Rider Safety Device**: An IoT helmet/vehicle device leveraging high-sensitivity accelerometers and GPS to detect collisions and instantly transmit coordinates via emergency SMS alerts with **90%+ safety accuracy**.\n" +
+             "5. **Smart Canteen Checkout System**: A fully automated checkout and billing/receipt system in Python using a relational database that optimized ordering workflows and cafeteria inventory speed by **40%**.\n" +
+             "6. **MRI Brain Pathology Classifier**: A deep learning (TensorFlow custom CNN) model to classify brain anomalies and estimate patient age with **90%+ accuracy**.\n" +
              "7. **KeyMaster Typing Studio**: An AI-powered typing speed test with practice passages, weak-key drills, a typing coach, and a 4-game arcade (React + TypeScript + OpenRouter/Gemini).\n" +
-             "8. **Python Learning Platform**: A gamified platform with 8 themed modules, lessons, quizzes, flashcards, exams and XP/badges (FastAPI + React).\n" +
-             "9. **Responsible AI Academy**: A constellation-style gamified journey through 8 Responsible AI modules (React + Web Audio).\n" +
-             "10. **Sand & Signal**: Interactive webcam art installations using TensorFlow.js BlazePose body tracking.\n" +
-             "11. **Microsoft Kids Academy**: Fun learning modules introducing Word, Excel, PowerPoint and more to young explorers.\n" +
-             "You can view all of them at https://github.com/yashwanth2510.";
+             "8. **Responsible AI Academy**: A constellation-style gamified journey through 8 Responsible AI modules (React + Web Audio).\n" +
+             "9. **Sand & Signal**: Interactive webcam art installations using TensorFlow.js BlazePose body tracking.\n" +
+             "10. **Ludo Game**: A native Android Ludo game with multiple switchable themes (Kotlin + Android Studio).\n\n" +
+             "You can use the Projects tab on this site to explore all of them.";
     }
 
     // 4. University, college, degree, B.Tech, scholastic check

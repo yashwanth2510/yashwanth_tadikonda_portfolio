@@ -8,9 +8,11 @@ Built with **React 19 + TypeScript + Vite + Tailwind CSS v4 + React Three Fiber*
 
 - **About / Executive Overview** — bio, technical skill matrix, and key achievements (Hackathon + Vahani Scholarship).
 - **Career Milestones** — CBRE and Telasar experience timelines.
-- **3D Project Cartridges** — hover-to-tilt, click-to-flip cards showcasing hardware, deep-learning, and open-source GitHub projects.
+- **3D Project Cartridges** — hover-to-lift, click-to-flip cards showcasing hardware, deep-learning, and web projects with live web-app links.
 - **Academics & Research** — VIT education, certificates, and IEEE publication.
-- **AI Digital Twin** — a simulated digital twin of Yashwanth that answers questions about his career, projects, and credentials. Powered by the **Gemini API** when a backend + `GEMINI_API_KEY` are available; otherwise it falls back to a built-in on-device conversation engine (so it always works, even on static hosting).
+- **AI Digital Twin** — a simulated digital twin of Yashwanth that answers questions about the contents of this portfolio. Powered by the **Gemini API** when a backend + `GEMINI_API_KEY` are available; otherwise it falls back to a built-in on-device conversation engine (so it always works, even on static hosting).
+- **Contact Form** — wired to **Formspree** to email submissions directly to Yashwanth.
+- **Analytics** — **Google Analytics (GA4)** tracking for traffic and engagement data.
 
 ## 🚀 Run Locally
 
@@ -47,8 +49,10 @@ Set `NODE_ENV=production` when running `npm start` so Express serves the static 
 - The production build outputs to the **`docs/`** folder.
 - This repo is configured to serve GitHub Pages from the `main` branch, `/docs` folder.
 - The static site includes the full portfolio with the AI twin in **offline mode** (Gemini live chat requires a backend, which GitHub Pages cannot run).
+- The **contact form** posts to **Formspree** (a static-host friendly email service) — update the endpoint in `src/components/ContactModule.tsx`.
+- **Google Analytics (GA4)** is enabled via the gtag snippet in `index.html` — the Measurement ID can be changed there.
 
-### Full AI-twin backend (Netlify / Vercel / Render)
+### Full AI-twin backend (Vercel / Render / Railway)
 
 To enable live Gemini AI responses, deploy the **Express server** (`npm run build` → `NODE_ENV=production npm start`) to any Node host (Render / Railway / Fly.io), set `GEMINI_API_KEY` as an environment variable, and point the frontend's `/api/chat` call at that host.
 
@@ -64,7 +68,7 @@ src/
     AcademicModule.tsx        # Academics & research
     DigitalTwinModule.tsx     # AI Digital Twin chat
     ContactModule.tsx         # Floating contact form
-server.ts                     # Express backend: Gemini digital-twin API + secure contact endpoint
+server.ts                     # Express backend: Gemini digital-twin API (optional, for live chat)"
 ```
 
 ## 🔐 Notes
