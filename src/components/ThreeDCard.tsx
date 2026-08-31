@@ -70,7 +70,7 @@ export default function ThreeDCard({ children, className = "", glowColor = "rgba
       <div
         ref={containerRef}
         id={id}
-        className={`relative rounded-none border bg-brand-card p-6 overflow-hidden select-none transition-colors duration-300 ${className}`}
+        className={`relative rounded-none border bg-brand-card p-6 overflow-hidden select-none transition-colors duration-300 h-full ${className}`}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
         style={cardStyle}
