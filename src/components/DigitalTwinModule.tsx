@@ -390,7 +390,13 @@ export default function DigitalTwinModule() {
       >
         <div className="space-y-1">
           <h3 className="font-display font-black text-lg text-zinc-950 dark:text-zinc-50 flex items-center gap-1.5">
-            <Bot className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <motion.span
+              className="inline-flex"
+              animate={{ y: [0, -3, 0], scale: [1, 1.1, 1] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Bot className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            </motion.span>
             Yashwanth's Digital Twin
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-300 max-w-2xl leading-relaxed font-light">
@@ -430,7 +436,17 @@ export default function DigitalTwinModule() {
                       >
                         {/* Profile Avatar */}
                         <div className={`w-8 h-8 rounded-none border border-zinc-900 flex items-center justify-center shrink-0 font-bold text-xs shadow-[2px_2px_0px_var(--brand-border-dark)] ${isTwin ? "bg-blue-600 text-white" : "bg-zinc-900 text-white"}`}>
-                          {isTwin ? <Bot className="w-4 h-4" /> : <User className="w-4 h-4" />}
+                          {isTwin ? (
+                            <motion.span
+                              className="inline-flex"
+                              animate={{ scale: [1, 1.15, 1] }}
+                              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+                            >
+                              <Bot className="w-4 h-4" />
+                            </motion.span>
+                          ) : (
+                            <User className="w-4 h-4" />
+                          )}
                         </div>
 
                         {/* Content text block */}
