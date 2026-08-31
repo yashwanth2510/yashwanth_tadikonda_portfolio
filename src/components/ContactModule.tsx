@@ -280,7 +280,7 @@ export default function ContactModule() {
                       Message Yashwanth Tadikonda
                     </h3>
                     <p className="text-[9px] font-mono text-zinc-400 uppercase tracking-widest font-semibold flex items-center gap-1">
-                      <Lock className="w-2.5 h-2.5 text-blue-400" /> Secure Direct Ingestion Pipeline
+                      <Lock className="w-2.5 h-2.5 text-blue-400" /> I'll get back to you as soon as possible
                     </p>
                   </div>
                 </div>
@@ -293,10 +293,10 @@ export default function ContactModule() {
                 </button>
               </div>
 
-              {/* Chat Sub-Panel / Direct Email Info */}
+              {/* Direct Email Info */}
               <div className="bg-blue-50 dark:bg-blue-950/20 px-4 py-2 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-[10px] font-mono text-zinc-600 dark:text-zinc-400">
-                <span>Inbound address: <strong className="text-blue-600 dark:text-blue-400 font-semibold select-all">yashwanthtadikonda@gmail.com</strong></span>
-                <span className="text-[9px] text-zinc-500 uppercase tracking-tight">Active</span>
+                <span>Prefer email? Reach me at: <strong className="text-blue-600 dark:text-blue-400 font-semibold select-all">yashwanthtadikonda@gmail.com</strong></span>
+                <span className="text-[9px] text-zinc-500 uppercase tracking-tight">Usually responds within 24 hours</span>
               </div>
 
               {/* Modal Body Container */}
@@ -317,7 +317,7 @@ export default function ContactModule() {
                         Thank you for sending your message!
                       </h4>
                       <p className="text-xs text-zinc-650 dark:text-zinc-300 font-sans leading-relaxed max-w-xs mx-auto">
-                        Your submission has been captured successfully. I have received it in my inbox and will get in touch with you soon!
+                        Your message has been sent successfully. I have received it and will get back to you soon!
                       </p>
                     </div>
                     <div className="pt-2 flex gap-3">
@@ -325,7 +325,7 @@ export default function ContactModule() {
                         onClick={() => setSubmitStatus("idle")}
                         className="py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-xs uppercase tracking-tight border-2 border-zinc-950 shadow-[2px_2px_0px_#000] cursor-pointer rounded-none active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#000] transition-all"
                       >
-                        Send Another Mode
+                        Send Another Message
                       </button>
                       <button 
                         onClick={() => setIsOpen(false)}
@@ -343,7 +343,7 @@ export default function ContactModule() {
                       <div className="p-3 bg-red-500/10 border-2 border-red-500 text-red-800 dark:text-red-200 flex items-start gap-2.5">
                         <XCircle className="w-4 h-4 text-red-650 flex-shrink-0 mt-0.5" />
                         <div className="text-[10px] leading-snug font-sans">
-                          {errorMessage || "Submission Pipeline Blocked. Please check fields or send direct mail."}
+                          {errorMessage || "Something went wrong. Please check your details and try again, or email me directly."}
                         </div>
                       </div>
                     )}
@@ -432,7 +432,7 @@ export default function ContactModule() {
 
                       <div className="space-y-1">
                         <label htmlFor="subject-input" className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
-                          Inbound Intent
+                          Subject
                         </label>
                         <div className="relative">
                           <span className="absolute inset-y-0 left-0 flex items-center pl-2.5 text-zinc-400">
@@ -448,7 +448,7 @@ export default function ContactModule() {
                             <option value="Collaboration Opportunity">Collaboration</option>
                             <option value="Hiring / Recruitment">Hiring / Career</option>
                             <option value="BI Analytics Consulting">BI Consulting</option>
-                            <option value="GeneralTransmission">Other Inquiry</option>
+                            <option value="Other Inquiry">Other Inquiry</option>
                           </select>
                         </div>
                       </div>
@@ -490,7 +490,7 @@ export default function ContactModule() {
                         className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white font-mono font-bold text-xs uppercase tracking-tight border-2 border-zinc-950 dark:border-zinc-700 shadow-[4px_4px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all cursor-pointer rounded-none disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <Send className={`w-3.5 h-3.5 ${isSubmitting ? 'animate-bounce' : ''}`} />
-                        {isSubmitting ? "Dispatching Message..." : "Send Secure Message"}
+                        {isSubmitting ? "Sending Message..." : "Send Message"}
                       </button>
                     </div>
                   </form>
