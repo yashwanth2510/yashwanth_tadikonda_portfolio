@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@variant dark (.dark &);
+
+:root {
+  --brand-bg: #F4F4F5;
+  --brand-card: #FFFFFF;
+  --brand-border: #D4D4D8;
+  --brand-border-dark: #18181B;
+  --brand-primary: #2563EB;
+  --brand-secondary: #4F46E5;
+  --brand-text: #18181B;
+  --brand-text-muted: #52525B;
+  --brand-dot-color: rgba(24, 24, 27, 0.05);
+  --brand-shadow: #18181B;
+}
+
+:root.dark {
+  --brand-bg: #09090B;
+  --brand-card: #121214;
+  --brand-border: #27272A;
+  --brand-border-dark: #71717a;
+  --brand-primary: #3B82F6;
+  --brand-secondary: #6366F1;
+  --brand-text: #F4F4F5;
+  --brand-text-muted: #A1A1AA;
+  --brand-dot-color: rgba(244, 244, 245, 0.05);
+  --brand-shadow: #000000;
+}
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-card: var(--brand-card);
+  --color-brand-border: var(--brand-border);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+}
+
+@layer base {
+  body {
+    background-color: var(--brand-bg);
+    color: var(--brand-text);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+/* 3D Perspective and Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Custom 3D Dot Matrix grid pattern background in the current high contrast style */
+.dot-grid {
+  background-image: radial-gradient(var(--brand-dot-color) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+  transition: background-image 0.3s ease;
+}
+
+/* Beautiful custom thin scrollbars matched with current colors */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-text-muted);
+  opacity: 0.15;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-text);
+  opacity: 0.3;
+}
+
