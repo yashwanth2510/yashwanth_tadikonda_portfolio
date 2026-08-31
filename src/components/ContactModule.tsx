@@ -29,6 +29,8 @@ interface ValidationErrors {
   message?: string;
 }
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeaqeyaj";
+
 export default function ContactModule() {
   const [isOpen, setIsOpen] = useState(false);
   const [formData, setFormData] = useState<FormState>({
@@ -140,25 +142,25 @@ export default function ContactModule() {
     setSubmitStatus("idle");
 
     try {
-      // Form encode for Netlify form gateway integration
-      const netlifyBody = new URLSearchParams({
-        "form-name": "contact",
-        ...formData
-      }).toString();
-
-      const netlifyPromise = fetch("/", {
+      // Submit directly to Formspree, which emails the portfolio owner on every submission.
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: netlifyBody
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          company: formData.company,
+          subject: formData.subject,
+          message: formData.message,
+          _subject: `Portfolio message from ${formData.name} (${formData.company || "no company"})`
+        })
       });
 
-      const localApiPromise = fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
+      const data = await response.json().catch(() => null);
 
-      await Promise.all([netlifyPromise, localApiPromise.catch(() => null)]);
+      if (!response.ok) {
+        throw new Error(data?.error || `Formspree returned ${response.status}`);
+      }
 
       setSubmitStatus("success");
       setFormData({
@@ -171,8 +173,10 @@ export default function ContactModule() {
       setTouched({});
     } catch (err: any) {
       console.warn("Form Submission Failure:", err);
-      // Simulate successful submission fallback to ensure client UX remains perfect
-      setSubmitStatus("success");
+      setSubmitStatus("error");
+      setErrorMessage("Could not send your message. Please try again, or email me directly at yashwanthtadikonda@gmail.com.");
+      setIsSubmitting(false);
+      return;
     } finally {
       setIsSubmitting(false);
     }
@@ -180,16 +184,6 @@ export default function ContactModule() {
 
   return (
     <>
-      {/* Hidden Netlify parsing container (for form crawler detection inside React build tree) */}
-      <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-        <p><label>Name <input type="text" name="name" /></label></p>
-        <p><label>Email <input type="email" name="email" /></label></p>
-        <p><label>Company <input type="text" name="company" /></label></p>
-        <p><label>Subject <input type="text" name="subject" /></label></p>
-        <p><label>Message <textarea name="message"></textarea></label></p>
-        <p><button type="submit">Submit</button></p>
-      </form>
-
       {/* Floating Action Button Wrapper */}
       <div className="fixed bottom-6 right-6 z-[99] flex flex-col items-end">
         
