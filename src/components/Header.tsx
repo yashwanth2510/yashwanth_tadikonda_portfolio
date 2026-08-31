@@ -31,7 +31,7 @@ export default function Header({ activeTab, setActiveTab, tabs, theme, toggleThe
         </div>
 
         {/* Dynamic Navigation Tabs */}
-        <nav className="flex flex-wrap items-center justify-center bg-zinc-100 dark:bg-zinc-800/80 p-1 rounded-none border border-zinc-300 dark:border-zinc-700 shadow-[3px_3px_0px_var(--brand-border-dark)] transition-all duration-300">
+        <nav className="flex flex-wrap items-center justify-center transition-all duration-300">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
