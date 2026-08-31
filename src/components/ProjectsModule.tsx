@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "motion/react";
 import { PROJECTS } from "../data";
 import { Project } from "../types";
-import { Layers, RotateCw, ShieldCheck, HardDrive, Cpu, Terminal, ExternalLink, Github } from "lucide-react";
+import { Leaf, Utensils, ShieldAlert, Radar, Brain, Keyboard, GraduationCap, Palette, Gamepad2, MessageSquareText, RotateCw, ShieldCheck, ExternalLink, Github, FolderArchive } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
@@ -22,19 +22,19 @@ function ProjectCard({ project, index }: ProjectCardProps) {
     setIsHovered(false);
   };
 
-  const getCardIcon = (index: number) => {
-    switch (index) {
-      case 0:
-        return <Terminal className="w-5 h-5 text-blue-600" />;
-      case 1:
-        return <HardDrive className="w-5 h-5 text-indigo-600" />;
-      case 2:
-        return <Cpu className="w-5 h-5 text-amber-500" />;
-      case 3:
-        return <Layers className="w-5 h-5 text-purple-600 animate-pulse" />;
-      default:
-        return <Layers className="w-5 h-5 text-blue-600" />;
-    }
+  const getCardIcon = (title: string) => {
+    const t = title.toLowerCase();
+    if (t.includes("sustain") || t.includes("copilot")) return <Leaf className="w-5 h-5 text-emerald-600" />;
+    if (t.includes("canteen")) return <Utensils className="w-5 h-5 text-amber-500" />;
+    if (t.includes("rider") || t.includes("safety")) return <ShieldAlert className="w-5 h-5 text-red-500" />;
+    if (t.includes("patrol") || t.includes("robot")) return <Radar className="w-5 h-5 text-purple-600" />;
+    if (t.includes("brain") || t.includes("mri") || t.includes("disease")) return <Brain className="w-5 h-5 text-pink-500" />;
+    if (t.includes("typing")) return <Keyboard className="w-5 h-5 text-indigo-600" />;
+    if (t.includes("responsible")) return <GraduationCap className="w-5 h-5 text-sky-600" />;
+    if (t.includes("sand") || t.includes("signal") || t.includes("art")) return <Palette className="w-5 h-5 text-fuchsia-600" />;
+    if (t.includes("ludo") || t.includes("game")) return <Gamepad2 className="w-5 h-5 text-orange-500" />;
+    if (t.includes("chatbot") || t.includes("conversational") || t.includes("narrative") || t.includes("ai-driven")) return <MessageSquareText className="w-5 h-5 text-blue-600" />;
+    return <FolderArchive className="w-5 h-5 text-zinc-600" />;
   };
 
   return (
@@ -84,7 +84,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="flex items-center justify-center w-10 h-10 rounded-none bg-zinc-50 dark:bg-zinc-800 border border-zinc-900 dark:border-zinc-700 shadow-[2px_2px_0px_var(--brand-border-dark)]">
-                  {getCardIcon(index)}
+                  {getCardIcon(project.title)}
                 </div>
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-[0.2em] font-black text-blue-600 dark:text-blue-400">

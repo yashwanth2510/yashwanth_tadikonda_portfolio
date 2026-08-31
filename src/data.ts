@@ -117,18 +117,6 @@ export const PROJECTS: Project[] = [
     tech: ["React 19", "TypeScript", "Vite", "Express", "OpenRouter API", "Gemini API", "Web Audio", "Recharts"]
   },
   {
-    title: "Python Learning Platform",
-    url: "https://github.com/yashwanth2510/python-learning-platform",
-    duration: "",
-    highlights: [
-      "Created a themed, gamified Python learning platform with 8 modules (Space, Jungle, Ocean, Crystal, Robot, Library, Toolbox, Wizard).",
-      "Delivered theory lessons, Monaco-editor practice, quizzes, spaced-repetition flashcards, timed exams and rich resources.",
-      "Implemented a full gamification stack (XP, levels, badges, streaks, leaderboards, certificates) with JWT auth.",
-      "Architected a FastAPI backend with SQLAlchemy 2.0, Pydantic v2, Alembic migrations and a React 18 + Zustand frontend."
-    ],
-    tech: ["FastAPI", "Python", "SQLAlchemy", "React 18", "TypeScript", "Zustand", "Monaco Editor", "Tailwind CSS"]
-  },
-  {
     title: "Responsible AI Academy",
     url: "https://github.com/yashwanth2510/responsible-ai-academy",
     duration: "",
@@ -151,17 +139,6 @@ export const PROJECTS: Project[] = [
       "Shipped as a single self-contained, build-free HTML file deployable to GitHub Pages."
     ],
     tech: ["TensorFlow.js", "BlazePose", "MediaPipe", "Canvas 2D", "JavaScript", "GitHub Pages"]
-  },
-  {
-    title: "Microsoft Kids Academy",
-    url: "https://github.com/yashwanth2510/kids-microsoft-academy",
-    duration: "",
-    highlights: [
-      "Created a fun, age-appropriate learning academy introducing Word, Excel, PowerPoint, Teams, OneDrive, Outlook, Copilot, VS Code and Windows.",
-      "Built modular kid-friendly lessons (kids-word-academy, kids-windows-academy) with progress-friendly navigation.",
-      "Designed gamified, colorful UI to make Microsoft tools approachable for young explorers."
-    ],
-    tech: ["HTML", "CSS", "JavaScript", "EdTech", "Child-friendly UI"]
   },
   {
     title: "Ludo Game – Multi-Theme Android App",
