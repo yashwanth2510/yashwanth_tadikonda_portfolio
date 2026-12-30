@@ -1,94 +1,154 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
-@variant dark (.dark &);
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F5F0E6;
+  --color-cream: #FBF8F1;
+  --color-tint: #EDE5D6;
+  --color-ink: #1B1A17;
+  --color-muted: #6E675D;
+  --color-rule: #D8CFC0;
+  --color-accent: #C84B2E;
+  --color-accent-soft: #F2DDD4;
+  --color-olive: #556A52;
+}
 
 :root {
-  --brand-bg: #F4F4F5;
-  --brand-card: #FFFFFF;
-  --brand-border: #D4D4D8;
-  --brand-border-dark: #18181B;
-  --brand-primary: #2563EB;
-  --brand-secondary: #4F46E5;
-  --brand-text: #18181B;
-  --brand-text-muted: #52525B;
-  --brand-dot-color: rgba(24, 24, 27, 0.05);
-  --brand-shadow: #18181B;
+  color-scheme: light;
+  --paper: #F5F0E6;
+  --ink: #1B1A17;
 }
 
-:root.dark {
-  --brand-bg: #09090B;
-  --brand-card: #121214;
-  --brand-border: #27272A;
-  --brand-border-dark: #71717a;
-  --brand-primary: #3B82F6;
-  --brand-secondary: #6366F1;
-  --brand-text: #F4F4F5;
-  --brand-text-muted: #A1A1AA;
-  --brand-dot-color: rgba(244, 244, 245, 0.05);
-  --brand-shadow: #000000;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
 }
 
-@theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  
-  --color-brand-bg: var(--brand-bg);
-  --color-brand-card: var(--brand-card);
-  --color-brand-border: var(--brand-border);
-  --color-brand-primary: var(--brand-primary);
-  --color-brand-secondary: var(--brand-secondary);
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(rgba(27, 26, 23, 0.045) 0.75px, transparent 0.75px),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 22px 22px, 220px 220px;
 }
 
-@layer base {
-  body {
-    background-color: var(--brand-bg);
-    color: var(--brand-text);
-    font-family: var(--font-sans);
-    overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
+::selection {
+  background: #C84B2E;
+  color: #FBF8F1;
+}
+
+:focus-visible {
+  outline: 2px solid #C84B2E;
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.035em;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.chapter-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chapter-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-rule);
+}
+
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 4.6rem;
+  line-height: 0.78;
+  float: left;
+  padding: 0.35rem 0.7rem 0 0;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.paper-card {
+  background: var(--color-cream);
+  border: 1px solid var(--color-rule);
+  box-shadow: 6px 6px 0px rgba(27, 26, 23, 0.9);
+}
+
+.ink-card {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border: 1px solid var(--color-ink);
+  box-shadow: 6px 6px 0px var(--color-accent);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.slow-spin {
+  transform-origin: center;
+  animation: slow-spin 46s linear infinite;
+}
+.slow-spin-reverse {
+  transform-origin: center;
+  animation: slow-spin 64s linear infinite reverse;
+}
+
+@keyframes soft-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.soft-blink {
+  animation: soft-blink 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .slow-spin, .slow-spin-reverse, .soft-blink {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
-
-/* 3D Perspective and Card Utilities */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-}
-
-/* Custom 3D Dot Matrix grid pattern background in the current high contrast style */
-.dot-grid {
-  background-image: radial-gradient(var(--brand-dot-color) 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
-  transition: background-image 0.3s ease;
-}
-
-/* Beautiful custom thin scrollbars matched with current colors */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--brand-bg);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--brand-text-muted);
-  opacity: 0.15;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-text);
-  opacity: 0.3;
-}
-
