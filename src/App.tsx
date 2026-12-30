@@ -8,8 +8,8 @@ import Work from "./components/Work";
 import Impact from "./components/Impact";
 import Principles from "./components/Principles";
 import Journey from "./components/Journey";
-import PortfolioBot from "./components/PortfolioBot";
 import Contact from "./components/Contact";
+import ChatWidget from "./components/ChatWidget";
 
 export default function App() {
   return (
@@ -30,9 +30,9 @@ export default function App() {
         <Impact />
         <Principles />
         <Journey />
-        <PortfolioBot />
       </main>
       <Contact />
+      <ChatWidget />
     </>
   );
 }

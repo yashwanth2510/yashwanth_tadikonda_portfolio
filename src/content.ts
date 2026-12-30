@@ -4,7 +4,6 @@ export const NAV_LINKS = [
   { id: "work", label: "Work" },
   { id: "principles", label: "Principles" },
   { id: "journey", label: "Journey" },
-  { id: "ask", label: "Ask" },
   { id: "contact", label: "Contact" }
 ];
 

@@ -47,10 +47,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="pt-24 sm:pt-32 lg:pt-40 pb-10">
+    <section id="contact" className="pt-24 sm:pt-32 lg:pt-40 pb-24">
       <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-14">
         <Reveal>
-          <p className="mono-label text-accent mb-5">08 / GET IN TOUCH</p>
+          <p className="mono-label text-accent mb-5">07 / GET IN TOUCH</p>
           <h2 className="display text-[clamp(3rem,8vw,7.4rem)] leading-[0.94] font-medium">
             Let&apos;s make something <span className="italic text-accent">useful.</span>
           </h2>
