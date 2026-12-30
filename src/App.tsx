@@ -8,7 +8,7 @@ import Work from "./components/Work";
 import Impact from "./components/Impact";
 import Principles from "./components/Principles";
 import Journey from "./components/Journey";
-import PortfolioNotes from "./components/PortfolioNotes";
+import PortfolioBot from "./components/PortfolioBot";
 import Contact from "./components/Contact";
 
 export default function App() {
@@ -30,7 +30,7 @@ export default function App() {
         <Impact />
         <Principles />
         <Journey />
-        <PortfolioNotes />
+        <PortfolioBot />
       </main>
       <Contact />
     </>
