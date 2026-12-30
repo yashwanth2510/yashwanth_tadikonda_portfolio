@@ -6,15 +6,12 @@ export const JOBS: Job[] = [
     company: "CBRE – Microsoft Account",
     duration: "11/2024 – Present",
     highlights: [
-      "Own end-to-end BI delivery across enterprise IFM domains including finance, projects, work orders, transport, events, and operational KPIs.",
-      "Translate stakeholder requirements into analytical datasets, ensuring correct grain, logic consistency, and KPI definitions.",
-      "Design and maintain executive-level and operational dashboards supporting strategic and day-to-day decision-making.",
-      "Built a centralized Dashboard Hub, consolidating multiple BI assets into a single access layer and significantly improving stakeholder adoption.",
-      "Standardized and re-engineered data models and reporting structures for teams with low data maturity, improving accuracy, scalability, and performance.",
-      "Perform data QA and reconciliation to ensure alignment with source-of-truth systems.",
-      "Developed automated reporting workflows, reducing manual effort and improving refresh reliability.",
-      "Implemented AI-driven narrative summaries and conversational chatbot insights embedded within dashboards to enhance business interpretation.",
-      "Led data governance and data quality training sessions for operational teams, enabling sustainable analytics ownership."
+      "Lead end-to-end enterprise BI delivery across operational reporting domains, including KPI definitions, Power Query transformations, DAX logic, reconciliation and refresh governance.",
+      "Designed and delivered a natural-language Enterprise BI Agent using Microsoft Fabric data agents, giving stakeholders conversational access to governed reporting and KPI context.",
+      "Built AskOps, a Copilot Studio employee assistant that combines an approved FAQ knowledge base with conversational service and booking paths.",
+      "Developed practical low-code solutions with Power Automate, SharePoint, Forms, Outlook and Teams, including reporting, notifications, extraction and reconciliation workflows.",
+      "Prepared structured technical handovers for 11 dashboards so new owners could understand source traceability, measures and refresh steps.",
+      "Drove AI adoption through a 24-session AI literacy curriculum and hands-on enablement for approximately 350 colleagues."
     ]
   },
   {
@@ -22,9 +19,9 @@ export const JOBS: Job[] = [
     company: "Telasar Solutions",
     duration: "08/2021 – 11/2021",
     highlights: [
-      "Built Power BI dashboards for complex real estate datasets, improving stakeholder insights and increasing project approval rates by 20%.",
-      "Partnered with cross-functional teams to implement data validation and QA protocols, reducing data discrepancies by 20%.",
-      "Re-architected reporting data flows, achieving a 75% reduction in data processing time and accelerating insight delivery."
+      "Built Power BI reporting for complex real estate datasets, improving stakeholder visibility and supporting approvals (20% improved approvals reported).",
+      "Implemented data validation and quality checks with cross-functional teams, reducing discrepancies (20% fewer discrepancies reported).",
+      "Redesigned reporting workflows to accelerate delivery and reduce processing effort (75% lower processing time reported)."
     ]
   }
 ];
@@ -33,9 +30,9 @@ export const EDUCATION_LIST: Education[] = [
   {
     degree: "B.Tech - Computer Science (Specialization in Robotics)",
     school: "Vellore Institute of Technology",
-    duration: "07/2020 – 06/2024",
-    details: "Major in Computer Science; Minors in Robotics",
-    gpa: "Cumulative GPA: 8.6/10",
+    duration: "2020 – 2024",
+    details: "Major in Computer Science; specialization in Robotics",
+    gpa: "GPA: 8.6 / 10",
     coursework: [
       "Data Analysis",
       "Software Engineering",
@@ -47,23 +44,120 @@ export const EDUCATION_LIST: Education[] = [
 ];
 
 export const CERTIFICATES: Certificate[] = [
+  { name: "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)", url: "https://learn.microsoft.com/en-gb/users/yashwanthtadikonda/credentials/89980377FAF68D21" },
   { name: "Pandas" },
-  { name: "CSS" },
-  { name: "Bootstrap" },
-  { name: "HTML" },
-  { name: "Salesforce Training Conducted by PwC" }
+  { name: "Salesforce Training (PwC)" }
 ];
 
 export const PROJECTS: Project[] = [
   {
-    title: "SustainAI Copilot (Microsoft Hackathon Winner)",
-    duration: "", // Projects timeline visual removed
+    title: "Enterprise BI Agent (Fabric Data Agents)",
+    duration: "",
     highlights: [
-      "Designed a predictive demand agent combining campus occupancy analytics and cafeteria telemetry to reduce food waste.",
-      "Blends real-time headcount with historical order patterns (time, day, weather) to forecast cafeteria demand.",
-      "Provides live preparation recommendations, optimizing inventory management and reducing overproduction."
+      "Business teams needed a simpler way to find answers across separate operational reporting models.",
+      "Designed a parent agent with specialized Fabric data agents for individual reporting domains (12 data agents).",
+      "Structured business questions around governed semantic models, consistent KPI definitions and contextual answers.",
+      "Used conversational narratives to make operational metrics easier to interpret."
     ],
-    tech: ["AI Agents", "Predictive Demand", "Analytics Orchestration", "Real-time Optimization"]
+    tech: ["Microsoft Fabric", "Copilot Studio", "Power BI", "Semantic models"]
+  },
+  {
+    title: "AskOps – Employee Assistant",
+    duration: "",
+    highlights: [
+      "Employees needed an easier way to locate answers to common workplace questions and access services.",
+      "Collected recurring questions and organized an approved knowledge base.",
+      "Designed conversational flows in Copilot Studio and connected relevant service request or booking paths.",
+      "Tested common user journeys and refined responses for practical employee needs."
+    ],
+    tech: ["Copilot Studio", "Microsoft 365", "Power Automate", "Knowledge sources"]
+  },
+  {
+    title: "SustainAI Copilot (Microsoft Hackathon – 2nd Prize)",
+    duration: "",
+    highlights: [
+      "Designed a predictive agent combining occupancy signals, historical orders and leftover measurements with contextual demand factors.",
+      "Estimated demand and recommended preparation quantities to help reduce overproduction.",
+      "Presented the concept at Microsoft’s Build for the Planet hackathon and awarded second prize.",
+      "Prototype concept; measured food-waste savings are not claimed."
+    ],
+    tech: ["Predictive Analytics", "AI Agents", "Occupancy Data", "Demand Forecasting"]
+  },
+  {
+    title: "Energy Demand Forecasting (Python)",
+    duration: "",
+    highlights: [
+      "Built a building-level forecasting workflow across 15 buildings to support future consumption planning and review.",
+      "Prepared historical utility and building data with consistent monthly periods and building identifiers.",
+      "Built Python forecasting workflows using XGBoost and LightGBM with seasonal and building-level inputs.",
+      "Separated actuals and forecasts so predictions can be compared with observed consumption."
+    ],
+    tech: ["Python", "Pandas", "XGBoost", "LightGBM", "Time-series features"]
+  },
+  {
+    title: "Enterprise Reporting & Handover",
+    duration: "",
+    highlights: [
+      "Built a centralized reporting hub spanning operational service areas with consistent KPIs and source traceability.",
+      "Defined KPI logic and validation checks, documented source transformations, DAX measures and refresh steps.",
+      "Prepared structured technical handover references for 11 dashboards for new report owners."
+    ],
+    tech: ["Power BI", "DAX", "Power Query", "SharePoint", "Data governance"]
+  },
+  {
+    title: "AI & Workflow Automation",
+    duration: "",
+    highlights: [
+      "Identified repetitive steps and reusable automation patterns for extraction, reconciliation, reporting and communication.",
+      "Built event-request notifications using Forms and Teams, with separate successful delivery checks.",
+      "Developed a scheduled Outlook digest that summarizes relevant messages into structured updates.",
+      "Delivered 7+ reusable automations that simplify information capture, notifications and recurring reporting."
+    ],
+    tech: ["Power Automate", "Copilot Studio", "Microsoft Forms", "Outlook", "Teams"]
+  },
+  {
+    title: "AI Adoption & Enablement",
+    duration: "",
+    highlights: [
+      "Designed a 24-session AI literacy curriculum covering prompting, responsible AI and Microsoft AI tools.",
+      "Delivered practical training on Microsoft 365 Copilot and workflow automation.",
+      "Created learning resources and supported stakeholders as they applied the concepts.",
+      "Trained approximately 350 colleagues with a reusable curriculum to support ongoing AI adoption."
+    ],
+    tech: ["Microsoft 365 Copilot", "Responsible AI", "Copilot Studio", "Facilitation"]
+  },
+  {
+    title: "KeyMaster – Typing Speed Test & Practice Studio",
+    url: "https://yashwanth2510.github.io/keymaster-typing-speed/",
+    duration: "",
+    highlights: [
+      "Built a full typing-speed studio with Time, Words, Quotes, Code and AI Topic test modes with live WPM/accuracy tracking.",
+      "Integrated AI-powered practice passages, weak-key drills and an AI typing coach via OpenRouter (Gemini fallback).",
+      "Engineered a four-game typing arcade, real recorded mechanical-keyboard sound playback, daily streaks and a stats hub."
+    ],
+    tech: ["React 19", "TypeScript", "Vite", "Express", "OpenRouter API", "Web Audio"]
+  },
+  {
+    title: "Responsible AI Academy",
+    url: "https://yashwanth2510.github.io/responsible-ai-academy/",
+    duration: "",
+    highlights: [
+      "Designed a gamified, constellation-style learning journey covering 8 Responsible AI modules from foundations to governance.",
+      "Built interactive lessons, scored quizzes, a thematic progression system and dual Cosmic/Day visual themes.",
+      "Composed a generative ambient study-music playlist via the Web Audio API with zero audio files and zero backend."
+    ],
+    tech: ["React 19", "Vite", "Web Audio API", "GitHub Actions", "localStorage"]
+  },
+  {
+    title: "Sand & Signal – Interactive Webcam Art",
+    url: "https://yashwanth2510.github.io/sand-and-signal/",
+    duration: "",
+    highlights: [
+      "Built two camera-driven browser art installations: a Sand Mandala (AI hand tracking) and an Abyssal ASCII Ghost.",
+      "Used TensorFlow.js BlazePose (33-body keypoints) with MoveNet fallback to map the body into glowing ASCII glyphs.",
+      "All image processing runs locally in-browser at ~60 FPS with zero uploads for full privacy."
+    ],
+    tech: ["TensorFlow.js", "BlazePose", "MediaPipe", "Canvas 2D", "JavaScript"]
   },
   {
     title: "Canteen automation system",
@@ -105,42 +199,6 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "TensorFlow/Keras", "CNN (Deep Learning)", "Medical Imaging", "AI/ML"]
   },
   {
-    title: "KeyMaster – Typing Speed Test & Practice Studio",
-    url: "https://yashwanth2510.github.io/keymaster-typing-speed/",
-    duration: "",
-    highlights: [
-      "Built a full typing-speed studio with Time, Words, Quotes, Code and AI Topic test modes with live WPM/accuracy tracking.",
-      "Integrated AI-powered practice passages, weak-key drills and an AI typing coach via OpenRouter (Gemini fallback).",
-      "Engineered a four-game typing arcade, real recorded mechanical-keyboard sound playback, daily streaks and a stats hub.",
-      "Deployed a full-stack Express backend on Render plus a frontend-only GitHub Pages mirror."
-    ],
-    tech: ["React 19", "TypeScript", "Vite", "Express", "OpenRouter API", "Gemini API", "Web Audio", "Recharts"]
-  },
-  {
-    title: "Responsible AI Academy",
-    url: "https://yashwanth2510.github.io/responsible-ai-academy/",
-    duration: "",
-    highlights: [
-      "Designed a gamified, constellation-style learning journey covering 8 Responsible AI modules from foundations to governance.",
-      "Built interactive lessons, scored quizzes, a thematic progression system and dual Cosmic/Day visual themes.",
-      "Composed a generative ambient study-music playlist via the Web Audio API with zero audio files and zero backend.",
-      "Deployed to GitHub Pages with GitHub Actions CI/CD. Fully private, localStorage-only browser experience."
-    ],
-    tech: ["React 19", "Vite", "Web Audio API", "GitHub Actions", "CSS", "localStorage"]
-  },
-  {
-    title: "Sand & Signal – Interactive Webcam Art",
-    url: "https://yashwanth2510.github.io/sand-and-signal/",
-    duration: "",
-    highlights: [
-      "Built two camera-driven browser art installations: a Sand Mandala (AI hand tracking) and an Abyssal ASCII Ghost.",
-      "Used TensorFlow.js BlazePose (33-body keypoints) with MoveNet fallback to map the body into glowing ASCII glyphs.",
-      "All image processing runs locally in-browser at ~60 FPS with zero uploads for full privacy.",
-      "Shipped as a single self-contained, build-free HTML file deployable to GitHub Pages."
-    ],
-    tech: ["TensorFlow.js", "BlazePose", "MediaPipe", "Canvas 2D", "JavaScript", "GitHub Pages"]
-  },
-  {
     title: "Ludo Game – Multi-Theme Android App",
     url: "https://github.com/yashwanth2510/Ludo-Game",
     duration: "",
@@ -150,17 +208,6 @@ export const PROJECTS: Project[] = [
       "Engineered a themed, polished UI deliverable on Android Studio with Gemini-powered app scaffolding."
     ],
     tech: ["Kotlin", "Android Studio", "Game Logic", "Theming", "Mobile UI"]
-  },
-  {
-    title: "AI-Driven Narratives & Conversational Dashboard Chatbots",
-    duration: "",
-    highlights: [
-      "Implemented AI-driven narrative summaries and conversational chatbot insights embedded within BI dashboards to enhance business interpretation (CBRE – Microsoft Account).",
-      "Enables users to chat directly with the dashboards by asking questions and receiving contextual answers and generated insights drawn from the underlying data.",
-      "Reduces the effort needed to interpret complex operational KPIs by translating them into plain, natural-language explanations.",
-      "Complements the predictive-demand AI agent concept behind SustainAI Copilot (Microsoft Build-for-the-Planet Hackathon runner-up entry)."
-    ],
-    tech: ["AI-Driven Narratives", "Conversational Chatbots", "Dashboard Insights", "Natural Language", "BI"]
   }
 ];
 
@@ -169,7 +216,7 @@ export const PUBLICATIONS: Publication[] = [
     title: "The role of digital transformation for business sustainability",
     date: "01/2023",
     highlights: [
-      "The research paper was presented at the International Conference on Digital Transformation for Business Sustainability.",
+      "Presented at the International Conference on Digital Transformation for Business Sustainability.",
       "Highlighted the impact of digital technologies on sustainable business practices, raising operational efficiency and customer engagement.",
       "Identified critical challenges such as data security and resistance to change."
     ]
@@ -177,14 +224,19 @@ export const PUBLICATIONS: Publication[] = [
 ];
 
 export const TECHNICAL_SKILLS = [
-  { name: "Data Visualization (Power BI, Tableau)", category: "Data Science" },
-  { name: "Python, R, and Advanced Query Modeling", category: "Programming" },
-  { name: "Artificial Intelligence and Machine Learning", category: "AI & ML" },
-  { name: "Robotics", category: "Hardware & Automation" },
-  { name: "UI/UX Design", category: "Product Design" }
+  { name: "Power BI, DAX & Power Query", category: "Data & BI" },
+  { name: "Microsoft Fabric & Semantic Models", category: "Data & BI" },
+  { name: "Python (Pandas, XGBoost, LightGBM)", category: "Programming" },
+  { name: "SQL (basic) & Data Modeling", category: "Programming" },
+  { name: "Copilot Studio & Azure AI Foundry", category: "AI & Agents" },
+  { name: "Microsoft 365 Copilot & Responsible AI", category: "AI & Agents" },
+  { name: "Power Automate, Forms, SharePoint, Teams", category: "Automation" },
+  { name: "Stakeholder Consulting & Enablement", category: "Consulting" }
 ];
 
 export const KEY_ACHIEVEMENTS = [
-  "Won Second Prize in the Build for the Planet Hackathon (conducted by Microsoft for Microsoft & business partner employees). Conceived and designed SustainAI Copilot, an intelligent predictive agent integrating active campus check-in occupancy analytics with historical cafeteria dining and overproduction patterns to optimize real-time food manufacturing volumes, significantly reducing food waste.",
-  "One of the 50 recipients of the Vahani scholarship based on the meritorious academic track record."
+  "Won second prize at Microsoft’s Build for the Planet Hackathon for SustainAI Copilot, a predictive agent concept combining occupancy signals and historical demand to recommend preparation quantities (prototype; waste savings not measured).",
+  "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600), valid Oct 2026–Oct 2027.",
+  "Trained approximately 350 colleagues and designed a 24-session AI literacy curriculum covering responsible AI, prompting, Microsoft 365 Copilot and agent development.",
+  "Vahani national merit scholarship recipient (one of 50 nationwide)."
 ];

@@ -144,11 +144,11 @@ function renderLinksAndEmoji(text: string, baseKey: number): React.ReactNode {
 }
 
 const PREDEFINED_QUESTIONS = [
-  "What is your core expertise in Business Intelligence?",
-  "Tell me about your IEEE featured research paper.",
-  "What technical projects have you built?",
-  "What is your key Vahani Scholarship achievement?",
-  "How did you improve dashboard adoption at Microsoft/CBRE?"
+  "What are your AI agent projects?",
+  "Tell me about your Power Platform & automation work.",
+  "How did you win the Microsoft hackathon?",
+  "What is your Python forecasting experience?",
+  "What certifications and education do you have?"
 ];
 
 export default function DigitalTwinModule() {
@@ -227,145 +227,88 @@ export default function DigitalTwinModule() {
 
   const getDigitalTwinResponse = (query: string): string => {
     const q = query.toLowerCase().trim();
-
-    // Clean query of punctuation to check for discrete words safely
     const words = q.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, " ").split(/\s+/).filter(Boolean);
     const hasWord = (w: string) => words.includes(w);
     const hasAnyWord = (arr: string[]) => arr.some(w => words.includes(w));
 
-    // CHECK FOR NATURAL CONVERSATIONAL CONTINUATIONS & AFFIRMATIONS FIRST
-    const isAffirmation = hasAnyWord(["yes", "yeah", "sure", "yep", "ok", "please", "yup", "okey", "okay", "agree", "correct", "right", "fine", "cool", "absolutely", "indeed"]) || 
-                           q === "yes" || q === "yeah" || q === "sure" || q === "yep" || q === "ok" || 
-                           q.includes("tell me more") || q.includes("go ahead") || q.includes("go on") || 
-                           q.includes("elaborate") || q.includes("explain");
+    const isAffirmation = hasAnyWord(["yes", "yeah", "sure", "yep", "ok", "please", "yup", "okay", "agree", "correct", "right", "fine", "cool", "absolutely", "indeed"]) ||
+      q.includes("tell me more") || q.includes("go ahead") || q.includes("go on") || q.includes("elaborate") || q.includes("explain");
 
     if (isAffirmation && lastTopic) {
-      if (lastTopic === "bi" || lastTopic === "experience") {
-        return "To share more details about my BI role at CBRE: I specialize in designing Star Schema database models, optimizing complex DAX formulas, and configuring scheduled automated gateway refreshes to maintain real-time finance and operational pipeline health. I have standardized reporting logic across the account. What other topic can I detail next?";
-      }
-      if (lastTopic === "robot" || lastTopic === "projects") {
-        return "To elaborate on my robotics work at VIT: The night patrolling vehicle runs on Raspberry Pi 3B+ using OpenCV for edge camera threat recognition and ultrasonic sensors for obstacle avoidance. The Smart Rider device integrates GPS SIM808 and an ADXL345 accelerometer for collision detection. The cafeteria checkout system optimizes storage using SQLite and custom Tkinter/Python forms. Would you like to know about my IEEE paper?";
-      }
-      if (lastTopic === "ieee") {
-        return "On my IEEE research paper regarding Business Sustainability: I researched how IoT sensors and integrated Power BI dashboards track utility usage to shrink overheads. I also highlighted change management strategies, like user-centered tutorials, to beat user resistance and fast-track adoption. Let's discuss my meritorious Vahani Scholarship next!";
-      }
-      if (lastTopic === "scholarship") {
-        return "More on my Vahani Scholarship: I was selected as one of only 50 scholars nationwide across India from a massive pool of applicants. It recognized my academic tenacity, leadership potential, and desire to drive social change. It has provided me with invaluable mentorship throughout my journey. Would you like to hear about my BI career?";
-      }
-      if (lastTopic === "mri") {
-        return "Detailing the MRI CNN Neurological Project: I engineered the network with custom Conv2D, MaxPool, BatchNormalization, and Dropout layers in TensorFlow. It classifies multiple neurological pathologies and approximates biological age directly from MRI scan slices with over 90% accuracy. Let me know if you would like to know about my other engineering projects!";
-      }
-      if (lastTopic === "skills") {
-        return "Elaborating on my technical skill matrix: I am highly proficient in Python (for data manipulation and scripting), advanced SQL dialects (for relational architecture, optimization, and querying), and industry-standard BI stacks (Power BI and Tableau). I also have certified experience in integrating physical microprocessor units. Which project of mine should we explore?";
-      }
+      if (lastTopic === "ai") return "More on the AI agent work: the Enterprise BI Agent uses a parent agent with 12 specialized Fabric data agents over governed semantic models so stakeholders can ask business questions in natural language. AskOps uses Copilot Studio with an approved knowledge base and service/booking paths to handle common employee requests.";
+      if (lastTopic === "power") return "On Power Platform: I build practical low-code solutions using Copilot Studio, Power Automate, Power BI, SharePoint, Forms and Teams. Examples include event-request notifications, an Outlook digest, and 7+ reusable automations for extraction, reconciliation, reporting and communication.";
+      if (lastTopic === "forecast") return "On the forecasting work: I prepared historical utility and building data (15 buildings), engineered time/seasonal features, and built XGBoost and LightGBM models. Actuals and forecasts are kept separate so predictions can be compared with observed consumption — supporting planning rather than claiming savings.";
+      if (lastTopic === "experience") return "More on my role at CBRE (Microsoft account): I lead end-to-end BI delivery — KPI definitions, Power Query transformations, DAX logic, reconciliation and refresh governance. I also prepared technical handovers for 11 dashboards so new owners could understand source traceability and refresh steps.";
+      if (lastTopic === "education") return "Education details: B.Tech in Computer Science (Robotics specialization) from VIT Vellore (2020–2024), GPA 8.6/10. I was one of 50 Vahani national merit scholarship recipients nationwide and presented research on digital transformation for business sustainability in 2023.";
     }
 
-    // 1. Contact mapping priority check
-    if (q.includes("contact") || q.includes("touch") || q.includes("email") || q.includes("mail") || q.includes("reach") || q.includes("hire") || q.includes("linkedin") || hasWord("phone") || q.includes("social") || q.includes("resume") || q.includes("cv") || q.includes("address") || q.includes("location") || q.includes("locate") || q.includes("where")) {
+    if (q.includes("contact") || q.includes("email") || q.includes("mail") || q.includes("reach") || q.includes("hire") || q.includes("linkedin") || hasWord("phone") || q.includes("resume") || q.includes("cv")) {
       setLastTopic(null);
-      return "You can reach out to me directly! ✉️ Email me at **yashwanthtadikonda@gmail.com**, or connect with me on LinkedIn at https://linkedin.com/in/yashwanthtadikonda.\n\nIf you would like a copy of my physical resume, feel free to drop me an email or a message directly via the secure floating contact form on the bottom right! I am always responsive and enthusiastic to discuss Business Intelligence, data warehousing integrations, and automated digital solutions.";
+      return "You can reach Yashwanth at **yashwanthtadikonda@gmail.com** or on LinkedIn: https://linkedin.com/in/yashwanthtadikonda. For a current résumé, ask him directly via email or the contact form on this site.";
     }
 
-    // 2. BI, CBRE, Microsoft Account check / Experience & Careers / Internships
-    if (hasWord("bi") || q.includes("business intelligence") || q.includes("dashboard") || q.includes("analytics") || q.includes("adoption") || q.includes("cbre") || q.includes("microsoft") || q.includes("manager") || q.includes("reporting") || q.includes("hub") || q.includes("ifm") || q.includes("experience") || q.includes("work") || q.includes("job") || q.includes("career") || q.includes("history") || q.includes("employment") || q.includes("role") || q.includes("position") || q.includes("telasar") || q.includes("intern") || q.includes("solutions") || q.includes("real estate") || q.includes("realestate")) {
+    if (q.includes("certif") || q.includes("dp-600") || q.includes("dp600") || q.includes("fabric analytics") || q.includes("credential")) {
+      setLastTopic("education");
+      return "Yashwanth is a **Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)** (valid Oct 2026–Oct 2027). Credential: https://learn.microsoft.com/en-gb/users/yashwanthtadikonda/credentials/89980377FAF68D21. He also completed Pandas and Salesforce training (PwC).";
+    }
+
+    if (q.includes("hackathon") || q.includes("sustainai") || q.includes("food waste") || q.includes("cafeteria") || q.includes("planet")) {
+      setLastTopic("ai");
+      return "**SustainAI Copilot** won **Second Prize** at Microsoft’s *Build for the Planet* hackathon.\n\n* Combined occupancy signals, historical orders and leftover measurements with contextual demand factors.\n* Designed a predictive agent to estimate demand and recommend preparation quantities.\n* Prototype concept — measured food-waste savings are not claimed.";
+    }
+
+    if (q.includes("askops") || q.includes("employee assistant") || q.includes("self-service") || q.includes("self service") || q.includes("booking")) {
+      setLastTopic("ai");
+      return "**AskOps** is Yashwanth’s Copilot Studio employee assistant:\n\n* Combines an approved FAQ knowledge base with conversational service and booking paths.\n* Designed to simplify common employee enquiries and access to services.\n* Built with Copilot Studio, Microsoft 365, Power Automate and curated knowledge sources.";
+    }
+
+    if (q.includes("fabric") || q.includes("bi agent") || q.includes("data agent") || q.includes("semantic model") || q.includes("natural language")) {
+      setLastTopic("ai");
+      return "Yashwanth built an **Enterprise BI Agent** on Microsoft Fabric:\n\n* A parent agent orchestrates **12 specialized Fabric data agents** across reporting domains.\n* Business questions are grounded in governed semantic models and consistent KPI definitions.\n* Conversational narratives make operational metrics easier to interpret than navigating dashboards alone.";
+    }
+
+    if (q.includes("forecast") || q.includes("energy") || q.includes("xgboost") || q.includes("lightgbm") || (q.includes("python") && (q.includes("building") || q.includes("demand") || q.includes("predict")))) {
+      setLastTopic("forecast");
+      return "Yashwanth built a **Python energy demand forecasting** workflow across **15 buildings**:\n\n* Prepared historical utility/building data with consistent monthly periods and identifiers.\n* Modeled with XGBoost and LightGBM using seasonal and building-level features.\n* Kept actuals and forecasts separate to support review and planning.";
+    }
+
+    if (q.includes("power platform") || q.includes("power automate") || q.includes("automation") || q.includes("workflow") || q.includes("forms") || q.includes("outlook") || q.includes("copilot studio") || q.includes("low-code") || q.includes("low code")) {
+      setLastTopic("power");
+      return "Yashwanth delivers practical low-code solutions using **Copilot Studio, Power Automate, Power BI, SharePoint, Forms, Outlook and Teams**:\n\n* Event-request notifications (Forms + Teams) with delivery checks.\n* A scheduled Outlook digest that summarizes relevant messages into structured updates.\n* **7+ reusable automations** for extraction, reconciliation, reporting and communication.";
+    }
+
+    if (q.includes("dashboard") || q.includes("power bi") || q.includes("handover") || q.includes("dax") || q.includes("report") || q.includes("governance") || q.includes("kpi")) {
       setLastTopic("experience");
-      return "My professional experience details standard-setting corporate BI delivery and data optimization:\n\n" +
-             "• **Assistant Manager (Digital Technology & Business Intelligence) at CBRE [Microsoft Account]**:\n" +
-             "  - I own end-to-end reporting and analytics delivery across key Integrated Facilities Management (IFM) domains including finance, operations, capital projects, facilities management, and leadership reviews.\n" +
-             "  - To resolve the challenges of fragmented reporting layers and low data maturity, I engineered a consolidated **Dashboard Hub**, streamlining business insights and standardizing visualization logic across the account.\n\n" +
-             "• **Data Analyst & Visualization Intern at Telasar Solutions**:\n" +
-             "  - Managed real-estate pipeline optimization dashboards.\n" +
-             "  - Slashed query response times and dashboard rendering speeds by **75%** through SQL optimizations, indexing, and partitioning schema updates.";
+      return "Enterprise BI delivery highlights:\n\n* End-to-end reporting: KPI definitions, Power Query transformations, DAX logic, reconciliation and refresh governance.\n* Centralized reporting hub spanning operational service areas with consistent source traceability.\n* **11 dashboard handovers** with documented measures, transformations and refresh steps.";
     }
 
-    // 2.5 Hackathon & SustainAI Copilot check
-    if (q.includes("hackathon") || q.includes("copilot") || q.includes("sustain") || q.includes("planet")) {
-      setLastTopic("projects");
-      return "I am proud to share that I won **Second Prize** in the **Build for the Planet Hackathon** (conducted by Microsoft):\n\n" +
-             "• **SustainAI Copilot (Microsoft Hackathon Winner)**:\n" +
-             "  - I designed a predictive demand agent combining campus occupancy analytics and cafeteria telemetry to reduce food waste.\n" +
-             "  - It blends real-time headcount with historical order patterns (time, day, weather) to forecast cafeteria demand.\n" +
-             "  - It provides live preparation recommendations, optimizing inventory management and reducing overproduction in real time.";
+    if (q.includes("train") || q.includes("enablement") || q.includes("adoption") || q.includes("curriculum") || q.includes("literacy") || q.includes("workshop")) {
+      setLastTopic("experience");
+      return "AI adoption & enablement:\n\n* Designed a **24-session AI literacy curriculum** covering prompting, responsible AI and Microsoft AI tools.\n* Delivered practical training on Microsoft 365 Copilot and workflow automation.\n* Trained approximately **350 colleagues** with reusable learning resources.";
     }
 
-    // 2.75 Conversational dashboard chatbots & AI-driven narratives
-    if (q.includes("chatbot") || q.includes("conversational") || q.includes("ai chat") || q.includes("ask the data") || q.includes("narrative") || q.includes("natural language") || q.includes("chat with dashboard") || q.includes("ask the dashboard")) {
-      setLastTopic("projects");
-      return "At **CBRE (Microsoft Account)** I implemented **AI-driven narrative summaries and conversational chatbot insights** right inside BI dashboards:\n\n" +
-             "• **Conversational Dashboard Chatbots**: users can type natural-language questions about the data and get contextual answers and generated insights — no need to read raw charts.\n" +
-             "• **AI-Driven Narrative Summaries**: complex operational KPIs are translated into plain, easy-to-read text to speed up business interpretation and decision-making.\n\n" +
-             "This complements the predictive-demand AI agent I designed behind **SustainAI Copilot** (Microsoft Build-for-the-Planet Hackathon).";
+    if (q.includes("experience") || q.includes("career") || q.includes("cbre") || q.includes("microsoft") || q.includes("role") || q.includes("job") || q.includes("telasar") || q.includes("intern")) {
+      setLastTopic("experience");
+      return "Professional experience:\n\n* **DI & BI Assistant Manager, CBRE (Microsoft account)** (Nov 2024–Present): enterprise BI delivery, AI agents (Fabric/Copilot Studio), automation, governance and stakeholder enablement.\n* **Data Analyst & Visualization Specialist (Intern), Telasar Solutions** (Aug–Nov 2021): Power BI reporting, data validation, and reporting workflow redesign (20% improved approvals, 20% fewer discrepancies, 75% lower processing time reported).";
     }
 
-    // 3. Robotics projects / General Projects & Completed Hardware
-    if (q.includes("project") || q.includes("projects") || q.includes("robot") || q.includes("arduino") || q.includes("raspb") || q.includes("patrol") || q.includes("safety") || q.includes("canteen") || q.includes("checkout") || q.includes("rider") || q.includes("gps") || q.includes("sensor") || q.includes("iot") || q.includes("hardware") || q.includes("device") || q.includes("completed") || q.includes("build") || q.includes("made") || q.includes("github") || q.includes("web") || q.includes("react") || q.includes("app") || q.includes("responsible") || q.includes("academy")) {
-      setLastTopic("projects");
-      return "I have engineered several advanced hardware, software, and web projects, all of which appear on my portfolio site:\n\n" +
-             "1. **SustainAI Copilot (Microsoft Hackathon Winner)**: Designed and pitched an intelligent predictive agent integrating active campus check-in occupancy analytics with historical cafeteria dining and overproduction telemetry to optimize cafeteria volume in real time and combat food waste.\n" +
-             "2. **AI-Driven Narratives & Conversational Dashboard Chatbots (CBRE)**: Implemented AI-driven narrative summaries and conversational chatbot insights embedded within BI dashboards, letting users ask natural-language questions about the data and get contextual answers.\n" +
-             "3. **Raspberry Pi Night Patrolling Surveillance Vehicle**: An autonomous patrolling unit using OpenCV edge cameras for real-time video streaming and **90%+ diagnostic threat detection**, which successfully lowered onsite manual security requirements by **80%**.\n" +
-             "4. **Smart Rider Safety Device**: An IoT helmet/vehicle device leveraging high-sensitivity accelerometers and GPS to detect collisions and instantly transmit coordinates via emergency SMS alerts with **90%+ safety accuracy**.\n" +
-             "5. **Smart Canteen Checkout System**: A fully automated checkout and billing/receipt system in Python using a relational database that optimized ordering workflows and cafeteria inventory speed by **40%**.\n" +
-             "6. **MRI Brain Pathology Classifier**: A deep learning (TensorFlow custom CNN) model to classify brain anomalies and estimate patient age with **90%+ accuracy**.\n" +
-             "7. **KeyMaster Typing Studio**: An AI-powered typing speed test with practice passages, weak-key drills, a typing coach, and a 4-game arcade (React + TypeScript + OpenRouter/Gemini).\n" +
-             "8. **Responsible AI Academy**: A constellation-style gamified journey through 8 Responsible AI modules (React + Web Audio).\n" +
-             "9. **Sand & Signal**: Interactive webcam art installations using TensorFlow.js BlazePose body tracking.\n" +
-             "10. **Ludo Game**: A native Android Ludo game with multiple switchable themes (Kotlin + Android Studio).\n\n" +
-             "You can use the Projects tab on this site to explore all of them.";
+    if (hasWord("vit") || q.includes("vellore") || q.includes("education") || q.includes("college") || q.includes("university") || q.includes("degree") || q.includes("btech") || q.includes("b.tech") || q.includes("gpa") || q.includes("vahani") || q.includes("scholarship")) {
+      setLastTopic("education");
+      return "Education & credentials:\n\n* **B.Tech, Computer Science (Robotics)** — Vellore Institute of Technology (2020–2024), GPA **8.6/10**.\n* **Vahani national merit scholarship** recipient (one of 50 nationwide).\n* **Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)** (Oct 2026–Oct 2027).\n* Presented research on digital transformation for business sustainability (2023).";
     }
 
-    // 4. University, college, degree, B.Tech, scholastic check
-    if (hasWord("vit") || q.includes("vellore") || q.includes("education") || q.includes("college") || q.includes("university") || q.includes("degree") || q.includes("btech") || q.includes("b.tech") || q.includes("gpa") || q.includes("study") || q.includes("studies") || q.includes("school") || q.includes("student") || q.includes("academics") || q.includes("major")) {
-      setLastTopic("skills");
-      return "I completed my **B.Tech in Computer Science Engineering (with a Specialization in Robotics)** from **Vellore Institute of Technology (VIT)**, Vellore, India, achieving a meritorious GPA of **8.6 / 10.0**.\n\nMy curriculum heavily emphasized Robotic Automation, Relational Database Management Systems (RDBMS), SQL engineering, Python analytics, Deep Learning, and the Internet of Things (IoT).";
+    if (q.includes("project") || q.includes("portfolio") || q.includes("github") || q.includes("keymaster") || q.includes("sand") || q.includes("ludo") || q.includes("robot") || q.includes("canteen") || q.includes("rider") || q.includes("mri") || q.includes("brain")) {
+      setLastTopic("ai");
+      return "Featured work includes:\n\n1. **Enterprise BI Agent** — 12 Fabric data agents for natural-language access to governed reporting.\n2. **AskOps** — Copilot Studio employee assistant for FAQs and service requests.\n3. **SustainAI Copilot** — hackathon 2nd prize; predictive demand agent (prototype).\n4. **Energy Demand Forecasting** — Python/XGBoost/LightGBM across 15 buildings.\n5. **Enterprise Reporting & Handover** — 11 dashboards, KPI/governance.\n6. **AI & Workflow Automation** — 7+ reusable Power Platform automations.\n7. **AI Adoption & Enablement** — 24-session curriculum, ~350 colleagues trained.\n\nPersonal/academic projects: KeyMaster, Responsible AI Academy, Sand & Signal, Ludo, canteen automation, Smart Rider, night patrolling robot, MRI CNN classifier.";
     }
 
-    // 5. MRI CNN project details specifically
-    if (q.includes("mri") || q.includes("brain") || q.includes("medical") || q.includes("disease") || q.includes("cnn") || q.includes("deep learning") || q.includes("pathology") || q.includes("tensorflow") || q.includes("neural") || q.includes("scan")) {
-      setLastTopic("mri");
-      return "For my capsule project, I engineered a high-resolution **MRI Brain Pathology Classifier & Biological Age Estimator** using custom Convolutional Neural Networks (CNN) in **TensorFlow**:\n* Architected custom deep learning layers (Conv2D, MaxPool, BatchNormalization, and Dropout).\n* Automatically classifies major neurological pathologies and approximates the patient's biological age directly from MRI scan slices.\n* Reached over **90% diagnostic accuracy** to support precision radiologist workflows.";
-    }
-
-    // 6. Research, publications, IEEE, sustainability check
-    if (q.includes("ieee") || q.includes("publication") || q.includes("paper") || q.includes("research") || q.includes("sustainability") || q.includes("sustain") || q.includes("conference") || q.includes("present") || q.includes("published") || q.includes("journal")) {
-      setLastTopic("ieee");
-      return "I researched and published a peer-reviewed research paper titled **'The role of digital transformation for business sustainability'** which I proudly presented at the **International Conference on Digital Transformation**.\n\nThe research outlines how IoT sensor grids and integrated BI dashboards drive resource optimization (e.g., utility tracking), and discusses user-centric onboarding tutorials to bypass structural friction and accelerate organizational workflow transition productivity.";
-    }
-
-    // 7. Specialized Scholarship achievements check
-    if (q.includes("scholarship") || q.includes("vahani") || q.includes("award") || q.includes("scholar") || q.includes("proudest") || q.includes("achievement") || q.includes("merit") || q.includes("accomplishment") || q.includes("honors") || q.includes("prize")) {
-      setLastTopic("scholarship");
-      return "My most distinguished academic accomplishment is being selected as a **Vahani Scholarship Recipient**:\n* **Extremely Meritorious**: I was selected as one of only **50 scholars nationwide** across India from thousands of high-potential candidates.\n* **Core Merits**: Recognized for extreme academic consistency, high leadership potential, resilience, and commitment toward building positive social community enhancements.";
-    }
-
-    // 8. Core Tech Skills and tools
-    if (q.includes("skills") || q.includes("tech") || q.includes("python") || q.includes("power") || q.includes("sql") || q.includes("tableau") || q.includes("databases") || q.includes("programming") || q.includes("languages") || q.includes("tools") || q.includes("competency") || q.includes("expert")) {
-      setLastTopic("skills");
-      return "My professional skills are at the crossroads of data analytics, corporate BI, and automation:\n* **Data Engineering & BI**: Power BI (advanced DAX, Star schemas, gateway management), Tableau, Data Warehousing\n* **Engineering Languages**: Python (pandas, numpy, TensorFlow), SQL (complex joins, indexing, query optimization)\n* **Hardware & IoT**: Raspberry Pi, Arduino microcontrollers, hardware interfacing, OpenCV edge vision\n* **Database Stacks**: PostgreSQL, SQLite, general relational systems";
-    }
-
-    // 9. Conversational identity check or Greeting / General Introduce
-    const isGreeting = hasAnyWord(["hello", "hi", "hey", "greetings", "good morning", "good afternoon", "good evening"]) || 
-                       q.includes("who are you") || 
-                       q.includes("about you") || 
-                       hasWord("yourself") || 
-                       q.includes("who is yashwanth") ||
-                       q.includes("your name") ||
-                       q.includes("what are you") ||
-                       q.includes("profile") ||
-                       q.includes("summary") ||
-                       q.includes("introduce") ||
-                       q.includes("introduction") ||
-                       q.includes("background");
-
-    if (isGreeting) {
+    if (hasAnyWord(["hello", "hi", "hey", "greetings"]) || q.includes("who are you") || q.includes("about") || q.includes("introduce")) {
       setLastTopic(null);
-      return "Hello! I am Yashwanth's interactive **AI Digital Twin**.\n\nI am initialized with his verified vocational dossiers and academic history. I can answer questions about:\n* 📊 His role as **Assistant Manager** at **CBRE / Microsoft Account**\n* 🏆 His prestigious **Vahani Scholarship** merit (one of 50 nationwide)\n* 🤖 His advanced **Robotics/IoT engineering projects** at VIT\n* 🧠 His **MRI Neurological CNN Classifier** programmed in TensorFlow\n* 📝 His published **IEEE research paper** on business sustainability\n\nAsk me anything or select a suggested prompt at the bottom of the twin panel!";
+      return "Hello! I’m Yashwanth’s portfolio guide (old design, updated content). I can answer questions about his **AI agents**, **Power Platform/automation**, **Power BI/Fabric**, **Python forecasting**, **experience at CBRE (Microsoft account)**, **certifications**, and **education**. Ask me anything or pick a prompt below.";
     }
 
-    // STRICT OFF-TOPIC DIRECT REDIRECT GUARDRAIL (CRITICAL)
     setLastTopic(null);
-    return "I am Yashwanth's Digital Twin, so I specialize in answering questions about his occupational journey, Business Intelligence skills, robotics projects, and publication details. I can't answer general queries outside his accomplishments, but I would be glad to tell you about his work at CBRE, his autonomous night patrolling vehicle, or his meritorious Vahani Scholarship!";
+    return "I’m Yashwanth’s Digital Twin focused on his professional portfolio. I can’t answer general questions outside that scope, but I can tell you about his Enterprise BI Agent, AskOps, Power Platform automations, Python forecasting, DP-600 certification, or his role at CBRE.";
   };
 
   const clearChat = () => {

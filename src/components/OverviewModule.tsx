@@ -59,15 +59,15 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case "Data Science":
+      case "Data & BI":
         return <Database className="w-4 h-4 text-blue-600" />;
       case "Programming":
         return <FileCode className="w-4 h-4 text-emerald-600" />;
-      case "AI & ML":
+      case "AI & Agents":
         return <Cpu className="w-4 h-4 text-indigo-600" />;
-      case "Hardware & Automation":
+      case "Automation":
         return <RefreshCw className="w-4 h-4 text-amber-600" />;
-      case "Product Design":
+      case "Consulting":
         return <Layout className="w-4 h-4 text-pink-600" />;
       default:
         return <Award className="w-4 h-4 text-zinc-650" />;
@@ -87,7 +87,7 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-blue-200"></span>
             </span>
-            Executive Overview
+            Digital Transformation & AI
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -98,12 +98,12 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
                 <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-zinc-900 dark:from-blue-400 dark:via-indigo-400 dark:to-zinc-100 bg-clip-text text-transparent text-2xl md:text-3xl font-bold tracking-tight block mt-2 min-h-[64px] sm:min-h-[40px]">
                   <TypingEffect
                     words={[
-                      "Empowering Decisions Through Intelligence",
-                      "Assistant Manager @ CBRE (Microsoft Account)",
-                      "Business Intelligence & Analytics Specialist",
+                      "Making AI work for business.",
+                      "DI & BI Assistant Manager @ CBRE (Microsoft Account)",
+                      "Enterprise AI Agents & Copilot Studio",
+                      "Microsoft Fabric Analytics Engineer (DP-600)",
                       "Microsoft Hackathon Winner (SustainAI Copilot)",
-                      "Vahani Scholarship Recipient",
-                      "Robotics Graduate & Deep Learning Developer"
+                      "Vahani Scholarship Recipient"
                     ]}
                   />
                 </span>
@@ -114,12 +114,11 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="text-zinc-700 dark:text-zinc-200 text-sm md:text-base leading-relaxed font-sans font-light"
               >
-                I am a Business Intelligence & Analytics professional who builds elegant BI architectures
-                and self-service reporting systems. From strategic executive dashboards to high-performance data pipelines, 
-                I focus on translating complex operational datasets into actionable, real-time insights that improve business efficiency.
-                Beyond dashboards, I love engineering end-to-end products — from AI-powered web studios and gamified learning
-                platforms to robotics, IoT hardware, and deep-learning biomedical models. I hold a B.Tech in Computer Science
-                (Robotics specialization) from VIT Vellore, won Second Prize in Microsoft's Build for the Planet Hackathon,
+                I translate business problems into practical AI agents, analytics and automated workflows.
+                My work combines enterprise reporting, stakeholder consulting and Microsoft Power Platform delivery —
+                from natural-language Fabric data agents and Copilot Studio assistants to Power BI governance,
+                Python forecasting, and reusable automations. I hold a B.Tech in Computer Science (Robotics) from VIT Vellore,
+                am a Microsoft Certified Fabric Analytics Engineer (DP-600), won Second Prize at Microsoft’s Build for the Planet Hackathon,
                 and was selected as one of only 50 Vahani Scholars nationwide.
               </motion.p>
 
@@ -147,11 +146,11 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
             <div className="lg:col-span-4 flex flex-col gap-4 self-stretch justify-center">
               <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-300 dark:border-zinc-700 shadow-[3px_3px_0px_var(--brand-border-dark)]">
                 <p className="text-[10px] font-mono text-zinc-600 dark:text-zinc-300 uppercase tracking-widest font-bold">Focus Area</p>
-                <p className="font-display font-black text-sm text-zinc-950 dark:text-zinc-50 mt-1">End-to-End Analytics</p>
+                <p className="font-display font-black text-sm text-zinc-950 dark:text-zinc-50 mt-1">AI Agents & Analytics</p>
               </div>
               <div className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-300 dark:border-zinc-700 shadow-[3px_3px_0px_var(--brand-border-dark)]">
                 <p className="text-[10px] font-mono text-zinc-600 dark:text-zinc-300 uppercase tracking-widest font-bold">Expertise</p>
-                <p className="font-display font-black text-sm text-zinc-950 dark:text-zinc-50 mt-1">BI Delivery & UX</p>
+                <p className="font-display font-black text-sm text-zinc-950 dark:text-zinc-50 mt-1">Power Platform & BI Delivery</p>
               </div>
             </div>
           </div>
@@ -181,8 +180,8 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
                     key={index}
                     className="p-4 rounded-none bg-zinc-50 dark:bg-zinc-800/40 border border-zinc-300 dark:border-zinc-700 shadow-[3px_3px_0px_#3B82F6]"
                   >
-                    <span className="text-[9px] font-mono text-blue-600 dark:text-blue-400 tracking-widest font-black uppercase block border-b border-zinc-200 dark:border-zinc-700/60 pb-1.5 mb-2">
-                       {index === 0 ? "🏆 HACKATHON SECURED 2ND" : "🎓 SCHOLARSHIP RECIPIENT"}
+                                        <span className="text-[9px] font-mono text-blue-600 dark:text-blue-400 tracking-widest font-black uppercase block border-b border-zinc-200 dark:border-zinc-700/60 pb-1.5 mb-2">
+                       {["HACKATHON - 2ND PRIZE", "MICROSOFT CERTIFIED (DP-600)", "AI ENABLEMENT & TRAINING", "VAHANI SCHOLAR"][index] || "ACHIEVEMENT"}
                     </span>
                     <p className="text-xs font-sans text-zinc-700 dark:text-zinc-200 leading-relaxed font-light">
                       {achievement}
@@ -209,7 +208,7 @@ export default function OverviewModule({ setActiveTab }: { setActiveTab?: (tab: 
               </div>
 
               <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed font-light pt-4">
-                My technical competencies cross the boundaries of software, autonomous robotics engineering, and deep business structures.
+                A blend of hands-on technical delivery, functional consulting and user enablement — from AI agents and BI to low-code automation.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5 pt-4">

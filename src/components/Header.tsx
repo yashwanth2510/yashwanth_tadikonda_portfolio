@@ -25,7 +25,7 @@ export default function Header({ activeTab, setActiveTab, tabs, theme, toggleThe
               YASHWANTH TADIKONDA
             </h1>
             <p className="text-[10px] font-mono text-zinc-500 dark:text-zinc-400 tracking-wider uppercase font-bold">
-              BI & Analytics Specialist
+              AI & Digital Transformation
             </p>
           </div>
         </div>
